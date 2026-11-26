@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<div class="form-card narrow"><h1>Delete research record?</h1><p>This saved question will be permanently removed.</p><form method="post">{% csrf_token %}<button class="btn danger">Delete</button> <a class="btn ghost" href="{% url 'question_detail' item.pk %}">Cancel</a></form></div>{% endblock %}

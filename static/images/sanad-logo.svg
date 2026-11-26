@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="260" viewBox="0 0 560 260" role="img" aria-labelledby="title desc">
+<title id="title">SANADGPT</title><desc id="desc">Arabic word Sanad above the English SANAD wordmark with GPT raised as a small mark.</desc>
+<rect width="560" height="260" rx="22" fill="#071d15"/>
+<g fill="#e4c18a" text-anchor="middle">
+ <text x="280" y="112" font-family="serif" font-size="76" direction="rtl">سَنَد</text>
+ <text x="278" y="190" font-family="Georgia,serif" font-size="68" letter-spacing="8">SANAD</text>
+ <text x="472" y="132" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#a6c9ad">GPT</text>
+</g>
+<path d="M214 45h132" stroke="#d9b77d" stroke-width="2" opacity=".7"/>
+<circle cx="280" cy="27" r="4" fill="#d9b77d"/>
+</svg>
