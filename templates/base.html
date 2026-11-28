@@ -1,1 +1,90 @@
-{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#071d15"><title>{% block title %}SANADGPT{% endblock %}</title><link rel="stylesheet" href="{% static 'css/sanad.css' %}"></head><body><div class="ambient"></div><header class="topbar"><a class="brand" href="{% url 'home' %}"><span class="brand-ar" lang="ar">سَنَد</span><span class="brand-word">SANAD<sup>GPT</sup></span></a><button class="menu-toggle" aria-label="Toggle navigation" onclick="document.body.classList.toggle('nav-open')">☰</button><nav class="nav"><a href="{% url 'dashboard' %}">Workspace</a><a href="{% url 'research_ask' %}">Research</a><a href="{% url 'library_list' %}">Library</a>{% if user.is_authenticated %}<a href="{% url 'research_history' %}">History</a><a href="{% url 'profile' %}">Profile</a><a href="{% url 'settings' %}">Settings</a><form method="post" action="{% url 'logout' %}" class="inline-form">{% csrf_token %}<button class="nav-logout">Sign out</button></form>{% else %}<a href="{% url 'login' %}">Sign in</a><a class="nav-cta" href="{% url 'register' %}">Create account</a>{% endif %}</nav></header><main class="shell">{% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main><footer class="footer"><span class="brand-mini" lang="ar">سَنَد</span><span>SANADGPT · Source-grounded Islamic knowledge research</span><span>Research prototype · Not a fatwa authority</span></footer><script src="{% static 'js/app.js' %}"></script></body></html>
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071d15">
+
+    <title>{% block title %}SANADGPT{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}SANADGPT is a source-grounded Islamic knowledge research platform designed to support careful study, research and responsible access to Islamic sources.{% endblock %}">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sanadgpt.onrender.com/">
+
+    <!-- Browser and device icons -->
+    <link rel="icon" href="{% static 'brand/favicon.ico' %}" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'brand/favicon-32.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'brand/apple-touch-icon.png' %}">
+
+    <!-- Social sharing: WhatsApp, Facebook, LinkedIn and other Open Graph clients -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SANADGPT">
+    <meta property="og:title" content="SANADGPT — Islamic Knowledge Research">
+    <meta property="og:description" content="A source-grounded Islamic knowledge research platform for careful study and responsible exploration of Islamic sources.">
+    <meta property="og:url" content="https://sanadgpt.onrender.com/">
+    <meta property="og:image" content="https://sanadgpt.onrender.com/static/brand/sanadgpt-social-preview-1200x630.jpg">
+    <meta property="og:image:secure_url" content="https://sanadgpt.onrender.com/static/brand/sanadgpt-social-preview-1200x630.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="SANADGPT — Islamic Knowledge Research">
+
+    <!-- X / Twitter card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SANADGPT — Islamic Knowledge Research">
+    <meta name="twitter:description" content="A source-grounded Islamic knowledge research platform for careful study and responsible exploration of Islamic sources.">
+    <meta name="twitter:image" content="https://sanadgpt.onrender.com/static/brand/sanadgpt-social-preview-1200x630.jpg">
+
+    <link rel="stylesheet" href="{% static 'css/sanad.css' %}">
+</head>
+<body>
+    <div class="ambient"></div>
+
+    <header class="topbar">
+        <a class="brand" href="{% url 'home' %}">
+            <span class="brand-ar" lang="ar" dir="rtl">سَنَد</span>
+            <span class="brand-word">SANAD<sup>GPT</sup></span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation"
+                onclick="document.body.classList.toggle('nav-open')">☰</button>
+
+        <nav class="nav">
+            <a href="{% url 'dashboard' %}">Workspace</a>
+            <a href="{% url 'research_ask' %}">Research</a>
+            <a href="{% url 'library_list' %}">Library</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'research_history' %}">History</a>
+                <a href="{% url 'profile' %}">Profile</a>
+                <a href="{% url 'settings' %}">Settings</a>
+                <form method="post" action="{% url 'logout' %}" class="inline-form">
+                    {% csrf_token %}
+                    <button class="nav-logout">Sign out</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Sign in</a>
+                <a class="nav-cta" href="{% url 'register' %}">Create account</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="shell">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <span class="brand-mini" lang="ar" dir="rtl">سَنَد</span>
+        <span>SANADGPT · Source-grounded Islamic knowledge research</span>
+        <span>Research prototype · Not a fatwa authority</span>
+    </footer>
+
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
